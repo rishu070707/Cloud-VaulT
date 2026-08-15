@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: cloudvault
+  datasource:
+    url: jdbc:postgresql://localhost:5432/cloudvault
+    username: cloudvault
+    password: change-me
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:change-this-secret}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+cloudvault:
+  storage:
+    endpoint: ${S3_ENDPOINT:http://localhost:9000}
+    access-key: ${S3_ACCESS_KEY:minioadmin}
+    secret-key: ${S3_SECRET_KEY:minioadmin}
+    bucket: ${S3_BUCKET:cloudvault}
+    region: ${S3_REGION:us-east-1}
+  upload:
+    max-size-bytes: ${APP_UPLOAD_MAX_SIZE:524288000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
